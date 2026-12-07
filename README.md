@@ -4,6 +4,8 @@
 
 Five Sigma rules for Windows Security and AWS CloudTrail, backed by 28 synthetic events. The test suite converts the rules to SQLite with pySigma, runs the queries, and checks the exact set of rules that should match each event.
 
+![Detection lab overview with five Sigma rules, 28 test events, and five ATT&CK mappings](docs/social-preview.png)
+
 ## ATT&CK coverage
 
 Open the [coverage matrix](docs/attack-coverage.md) to see which rule, log source, and test cases support each mapping. Import the [Navigator layer](docs/attack-navigator.json) into [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/) using **Open Existing Layer**.
