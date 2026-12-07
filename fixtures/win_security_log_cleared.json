@@ -1,0 +1,55 @@
+[
+  {
+    "name": "security log cleared",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 1102
+    },
+    "expected": [
+      "win_security_log_cleared"
+    ]
+  },
+  {
+    "name": "maintenance still produces a signal",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "maintenance",
+      "EventID": 1102
+    },
+    "expected": [
+      "win_security_log_cleared"
+    ]
+  },
+  {
+    "name": "routine successful sign-in",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4624
+    },
+    "expected": []
+  },
+  {
+    "name": "same number in a different Windows channel",
+    "source": "windows/system",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 1102
+    },
+    "expected": []
+  },
+  {
+    "name": "missing EventID",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator"
+    },
+    "expected": []
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "name": "member added to Administrators",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4732,
+      "TargetSid": "S-1-5-32-544",
+      "TargetUserName": "Administrators",
+      "MemberSid": "S-1-5-21-101-202-303-1108"
+    },
+    "expected": [
+      "win_local_admin_member_added"
+    ]
+  },
+  {
+    "name": "localized display name does not affect the SID",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4732,
+      "TargetSid": "S-1-5-32-544",
+      "TargetUserName": "Administratoren",
+      "MemberSid": "S-1-5-21-101-202-303-1108"
+    },
+    "expected": [
+      "win_local_admin_member_added"
+    ]
+  },
+  {
+    "name": "member added to Users",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4732,
+      "TargetSid": "S-1-5-32-545",
+      "TargetUserName": "Users",
+      "MemberSid": "S-1-5-21-101-202-303-1108"
+    },
+    "expected": []
+  },
+  {
+    "name": "member removed from Administrators",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4733,
+      "TargetSid": "S-1-5-32-544",
+      "TargetUserName": "Administrators",
+      "MemberSid": "S-1-5-21-101-202-303-1108"
+    },
+    "expected": []
+  },
+  {
+    "name": "display name without a target SID",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4732,
+      "TargetUserName": "Administrators"
+    },
+    "expected": []
+  }
+]

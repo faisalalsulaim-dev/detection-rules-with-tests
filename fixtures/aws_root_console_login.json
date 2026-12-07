@@ -1,0 +1,108 @@
+[
+  {
+    "name": "root login with MFA",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "Root"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "Yes"
+      }
+    },
+    "expected": [
+      "aws_root_console_login"
+    ]
+  },
+  {
+    "name": "root login without MFA",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "Root"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "No"
+      }
+    },
+    "expected": [
+      "aws_root_console_login"
+    ]
+  },
+  {
+    "name": "successful IAM-user login",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "IAMUser"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "Yes"
+      }
+    },
+    "expected": []
+  },
+  {
+    "name": "failed root login",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "Root"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Failure"
+      },
+      "additionalEventData": {
+        "MFAUsed": "No"
+      }
+    },
+    "expected": []
+  },
+  {
+    "name": "wrong service in a similar record",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "lab.example",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "Root"
+      },
+      "responseElements": {
+        "ConsoleLogin": "Success"
+      },
+      "additionalEventData": {
+        "MFAUsed": "Yes"
+      }
+    },
+    "expected": []
+  },
+  {
+    "name": "missing response on a root event",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "signin.amazonaws.com",
+      "eventName": "ConsoleLogin",
+      "userIdentity": {
+        "type": "Root"
+      }
+    },
+    "expected": []
+  }
+]

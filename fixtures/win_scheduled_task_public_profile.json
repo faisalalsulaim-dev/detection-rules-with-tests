@@ -1,0 +1,77 @@
+[
+  {
+    "name": "new task with action in Public",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>C:\\Users\\Public\\fixture-marker.exe</Command></Exec></Actions></Task>"
+    },
+    "expected": [
+      "win_scheduled_task_public_profile"
+    ]
+  },
+  {
+    "name": "case variation in the action path",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>c:\\users\\public\\FIXTURE-MARKER.EXE</Command></Exec></Actions></Task>"
+    },
+    "expected": [
+      "win_scheduled_task_public_profile"
+    ]
+  },
+  {
+    "name": "maintenance action under Program Files",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>C:\\Program Files\\LabAgent\\Inventory.exe</Command></Exec></Actions></Task>"
+    },
+    "expected": []
+  },
+  {
+    "name": "similar directory name outside Public",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>C:\\Users\\Publicity\\Inventory.exe</Command></Exec></Actions></Task>"
+    },
+    "expected": []
+  },
+  {
+    "name": "update of an existing task",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4702,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>C:\\Users\\Public\\fixture-marker.exe</Command></Exec></Actions></Task>"
+    },
+    "expected": []
+  },
+  {
+    "name": "event without task content",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory"
+    },
+    "expected": []
+  }
+]

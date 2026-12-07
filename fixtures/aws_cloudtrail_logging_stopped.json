@@ -1,0 +1,99 @@
+[
+  {
+    "name": "successful StopLogging",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit"
+      }
+    },
+    "expected": [
+      "aws_cloudtrail_logging_stopped"
+    ]
+  },
+  {
+    "name": "successful DeleteTrail",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DeleteTrail",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit"
+      },
+      "responseElements": null
+    },
+    "expected": [
+      "aws_cloudtrail_logging_stopped"
+    ]
+  },
+  {
+    "name": "denied StopLogging",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit"
+      },
+      "errorCode": "AccessDenied"
+    },
+    "expected": []
+  },
+  {
+    "name": "denied DeleteTrail",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DeleteTrail",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit"
+      },
+      "errorCode": "AccessDeniedException"
+    },
+    "expected": []
+  },
+  {
+    "name": "read-only trail inventory",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "DescribeTrails",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit"
+      }
+    },
+    "expected": []
+  },
+  {
+    "name": "same API-shaped payload from another feed",
+    "source": "lab/application",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit"
+      }
+    },
+    "expected": []
+  }
+]
