@@ -1,0 +1,25 @@
+title: Windows Security Audit Log Cleared
+id: 69fa0e60-ab32-4fd3-9c87-211a5d514ad0
+status: test
+description: Detects a Windows Security audit log clear recorded as event 1102.
+date: 2026-12-07
+references:
+    - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor
+    - https://attack.mitre.org/techniques/T1685/005/
+tags:
+    - attack.defense_impairment
+    - attack.t1685.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+    condition: selection
+fields:
+    - EventID
+    - Computer
+    - SubjectUserName
+falsepositives:
+    - Authorized audit log maintenance
+level: high

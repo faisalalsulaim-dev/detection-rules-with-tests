@@ -1,0 +1,32 @@
+title: Successful CloudTrail StopLogging or DeleteTrail
+id: 52df4c59-d649-45bf-990d-0c8176d9f37b
+status: test
+description: Detects successful CloudTrail API events that stop a trail or delete it.
+date: 2026-12-07
+references:
+    - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html
+    - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_DeleteTrail.html
+    - https://attack.mitre.org/techniques/T1685/002/
+tags:
+    - attack.defense_impairment
+    - attack.t1685.002
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: cloudtrail.amazonaws.com
+        eventName:
+            - StopLogging
+            - DeleteTrail
+        errorCode: null
+    condition: selection
+fields:
+    - eventSource
+    - eventName
+    - errorCode
+    - requestParameters.name
+    - userIdentity.type
+falsepositives:
+    - Approved trail changes and decommissioning
+level: high

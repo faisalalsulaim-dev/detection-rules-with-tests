@@ -1,0 +1,29 @@
+title: Member Added to Built-in Local Administrators
+id: b00b15ce-77af-4d6d-8fec-3e5b0f317ea2
+status: test
+description: Detects local group member additions targeting the built-in Administrators SID.
+date: 2026-12-07
+references:
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4732
+    - https://attack.mitre.org/techniques/T1098/007/
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1098.007
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: selection
+fields:
+    - EventID
+    - Computer
+    - TargetSid
+    - MemberSid
+    - SubjectUserName
+falsepositives:
+    - Approved account provisioning or helpdesk changes
+level: medium
