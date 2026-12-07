@@ -1,0 +1,102 @@
+{
+  "name": "Detection Rules with Tests",
+  "domain": "enterprise-attack",
+  "description": "Signals with synthetic event fixtures for Windows Security and AWS CloudTrail.",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.3.2",
+    "layer": "4.5"
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "color": "#157a75",
+      "comment": "New Scheduled Task with an Action in the Public Profile. 2 expected matches and 4 expected non-matches.",
+      "enabled": true,
+      "showSubtechniques": false,
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1053/005/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078.004",
+      "tactic": "initial-access",
+      "color": "#157a75",
+      "comment": "Successful AWS Root Console Sign-in. 2 expected matches and 4 expected non-matches.",
+      "enabled": true,
+      "showSubtechniques": false,
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1078/004/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.007",
+      "tactic": "persistence",
+      "color": "#157a75",
+      "comment": "Member Added to Built-in Local Administrators. 2 expected matches and 3 expected non-matches.",
+      "enabled": true,
+      "showSubtechniques": false,
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1098/007/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098.007",
+      "tactic": "privilege-escalation",
+      "color": "#157a75",
+      "comment": "Member Added to Built-in Local Administrators. 2 expected matches and 3 expected non-matches.",
+      "enabled": true,
+      "showSubtechniques": false,
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1098/007/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685.002",
+      "tactic": "defense-impairment",
+      "color": "#157a75",
+      "comment": "Successful CloudTrail StopLogging or DeleteTrail. 2 expected matches and 4 expected non-matches.",
+      "enabled": true,
+      "showSubtechniques": false,
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1685/002/"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1685.005",
+      "tactic": "defense-impairment",
+      "color": "#157a75",
+      "comment": "Windows Security Audit Log Cleared. 2 expected matches and 3 expected non-matches.",
+      "enabled": true,
+      "showSubtechniques": false,
+      "links": [
+        {
+          "label": "MITRE technique",
+          "url": "https://attack.mitre.org/techniques/T1685/005/"
+        }
+      ]
+    }
+  ],
+  "legendItems": [
+    {
+      "label": "Mapped signal with positive and negative fixtures",
+      "color": "#157a75"
+    }
+  ]
+}
