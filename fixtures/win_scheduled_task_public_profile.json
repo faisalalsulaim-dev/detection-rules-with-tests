@@ -73,5 +73,97 @@
       "TaskName": "\\LabInventory"
     },
     "expected": []
+  },
+  {
+    "name": "quoted action path",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>\"C:\\Users\\Public\\fixture-marker.exe\"</Command></Exec></Actions></Task>"
+    },
+    "expected": [
+      "win_scheduled_task_public_profile"
+    ]
+  },
+  {
+    "name": "PUBLIC environment variable",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>%PUBLIC%\\fixture-marker.exe</Command></Exec></Actions></Task>"
+    },
+    "expected": [
+      "win_scheduled_task_public_profile"
+    ]
+  },
+  {
+    "name": "script passed to cmd.exe",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>cmd.exe</Command><Arguments>/c C:\\Users\\Public\\fixture-marker.cmd</Arguments></Exec></Actions></Task>"
+    },
+    "expected": [
+      "win_scheduled_task_public_profile"
+    ]
+  },
+  {
+    "name": "environment variable in the arguments",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>powershell.exe</Command><Arguments>-File \"%PUBLIC%\\fixture-marker.ps1\"</Arguments></Exec></Actions></Task>"
+    },
+    "expected": [
+      "win_scheduled_task_public_profile"
+    ]
+  },
+  {
+    "name": "similar directory name in the arguments",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>cmd.exe</Command><Arguments>/c C:\\Users\\Publicity\\inventory.cmd</Arguments></Exec></Actions></Task>"
+    },
+    "expected": []
+  },
+  {
+    "name": "similar environment variable name",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>%PUBLICDATA%\\Inventory.exe</Command></Exec></Actions></Task>"
+    },
+    "expected": []
+  },
+  {
+    "name": "Public used only as the working directory",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4698,
+      "TaskName": "\\LabInventory",
+      "TaskContent": "<Task><Actions><Exec><Command>C:\\Program Files\\LabAgent\\Inventory.exe</Command><Arguments>/quiet</Arguments><WorkingDirectory>C:\\Users\\Public\\</WorkingDirectory></Exec></Actions></Task>"
+    },
+    "expected": []
   }
 ]

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "success and failure auditing removed",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4719,
+      "SubcategoryGuid": "{0CCE9215-69AE-11D9-BED3-505054503030}",
+      "AuditPolicyChanges": "%%8448, %%8450"
+    },
+    "expected": [
+      "win_audit_policy_removed"
+    ]
+  },
+  {
+    "name": "failure auditing removed",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4719,
+      "SubcategoryGuid": "{0CCE9215-69AE-11D9-BED3-505054503030}",
+      "AuditPolicyChanges": "%%8450"
+    },
+    "expected": [
+      "win_audit_policy_removed"
+    ]
+  },
+  {
+    "name": "success removed while failure is added",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4719,
+      "SubcategoryGuid": "{0CCE9215-69AE-11D9-BED3-505054503030}",
+      "AuditPolicyChanges": "%%8448, %%8451"
+    },
+    "expected": [
+      "win_audit_policy_removed"
+    ]
+  },
+  {
+    "name": "success and failure auditing added",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4719,
+      "SubcategoryGuid": "{0CCE9215-69AE-11D9-BED3-505054503030}",
+      "AuditPolicyChanges": "%%8449, %%8451"
+    },
+    "expected": []
+  },
+  {
+    "name": "event without policy changes",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4719
+    },
+    "expected": []
+  }
+]

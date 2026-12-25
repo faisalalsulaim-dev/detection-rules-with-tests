@@ -1,0 +1,28 @@
+title: Windows User Account Created
+id: d6ab5aae-8194-4208-bcbc-eb47059f476a
+status: test
+description: Detects a new Windows user account recorded as event 4720.
+date: 2026-12-25
+references:
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4720
+    - https://attack.mitre.org/techniques/T1136/001/
+tags:
+    - attack.persistence
+    - attack.t1136.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+fields:
+    - EventID
+    - Computer
+    - TargetUserName
+    - TargetSid
+    - SubjectUserName
+falsepositives:
+    - Approved account provisioning
+    - Domain account creation when the event comes from a domain controller
+level: low

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "new user account",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4720,
+      "TargetUserName": "lab-temp",
+      "TargetSid": "S-1-5-21-101-202-303-1120"
+    },
+    "expected": [
+      "win_user_account_created"
+    ]
+  },
+  {
+    "name": "new account with a service-style name",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4720,
+      "TargetUserName": "svc-lab-backup",
+      "TargetSid": "S-1-5-21-101-202-303-1121"
+    },
+    "expected": [
+      "win_user_account_created"
+    ]
+  },
+  {
+    "name": "account enabled",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4722,
+      "TargetUserName": "lab-temp",
+      "TargetSid": "S-1-5-21-101-202-303-1120"
+    },
+    "expected": []
+  },
+  {
+    "name": "account deleted",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4726,
+      "TargetUserName": "lab-temp",
+      "TargetSid": "S-1-5-21-101-202-303-1120"
+    },
+    "expected": []
+  },
+  {
+    "name": "same event ID in another channel",
+    "source": "windows/application",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4720,
+      "TargetUserName": "lab-temp",
+      "TargetSid": "S-1-5-21-101-202-303-1120"
+    },
+    "expected": []
+  }
+]

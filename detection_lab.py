@@ -148,7 +148,7 @@ def coverage_files(rules: list[Rule], cases: list[Case]) -> dict[str, str]:
         "| Technique | Rule | Log source | Tactics | Match | No match |",
         "| --- | --- | --- | --- | ---: | ---: |",
     ]
-    techniques = []
+    techniques = {}
     for rule in sorted(rules, key=lambda rule: (rule.technique, rule.name)):
         suite = [case for case in cases if case.suite == rule.name]
         positive = sum(rule.name in case.expected for case in suite)
@@ -159,23 +159,28 @@ def coverage_files(rules: list[Rule], cases: list[Case]) -> dict[str, str]:
             f"| [{rule.technique}]({attack_url}) | [{rule.title}](../rules/{rule.path.name}) | "
             f"`{rule.source}` | {tactic_names} | {positive} | {negative} |"
         )
+        comment = f"{rule.title}. {positive} expected matches and {negative} expected non-matches."
         for tactic in rule.tactics:
-            techniques.append({
+            key = (rule.technique, tactic)
+            if key in techniques:
+                techniques[key]["comment"] += f" {comment}"
+                continue
+            techniques[key] = {
                 "techniqueID": rule.technique,
                 "tactic": tactic,
                 "color": "#157a75",
-                "comment": f"{rule.title}. {positive} expected matches and {negative} expected non-matches.",
+                "comment": comment,
                 "enabled": True,
                 "showSubtechniques": False,
                 "links": [{"label": "MITRE technique", "url": attack_url}],
-            })
+            }
 
     layer = {
         "name": "Detection Rules with Tests",
         "domain": "enterprise-attack",
         "description": "Signals with synthetic event fixtures for Windows Security and AWS CloudTrail.",
         "versions": {"attack": ATTACK_RELEASE.split(".")[0], "navigator": "5.3.2", "layer": "4.5"},
-        "techniques": techniques,
+        "techniques": list(techniques.values()),
         "legendItems": [{"label": "Mapped signal with positive and negative fixtures", "color": "#157a75"}],
     }
     return {

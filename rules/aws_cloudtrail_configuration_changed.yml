@@ -1,0 +1,32 @@
+title: Successful CloudTrail Configuration Change
+id: f2e6f40b-25a8-431b-8c2a-74fb3538e84c
+status: test
+description: Detects successful CloudTrail API events that update a trail or its event selectors.
+date: 2026-12-25
+references:
+    - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_UpdateTrail.html
+    - https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_PutEventSelectors.html
+    - https://attack.mitre.org/techniques/T1685/002/
+tags:
+    - attack.defense_impairment
+    - attack.t1685.002
+logsource:
+    product: aws
+    service: cloudtrail
+detection:
+    selection:
+        eventSource: cloudtrail.amazonaws.com
+        eventName:
+            - UpdateTrail
+            - PutEventSelectors
+        errorCode: null
+    condition: selection
+fields:
+    - eventSource
+    - eventName
+    - errorCode
+    - requestParameters.name
+    - userIdentity.type
+falsepositives:
+    - Approved logging changes and infrastructure-as-code deployments
+level: medium

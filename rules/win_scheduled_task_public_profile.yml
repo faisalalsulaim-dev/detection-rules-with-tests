@@ -1,8 +1,9 @@
 title: New Scheduled Task with an Action in the Public Profile
 id: dd6995bd-17ee-405f-8d21-8968c19d27d1
 status: test
-description: Detects event 4698 with a task action command under the default Windows Public profile.
+description: Detects event 4698 with a task command or argument that references the Windows Public profile.
 date: 2026-12-07
+modified: 2026-12-25
 references:
     - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4698
     - https://attack.mitre.org/techniques/T1053/005/
@@ -15,7 +16,11 @@ logsource:
 detection:
     selection:
         EventID: 4698
-        TaskContent|contains: '<Command>C:\Users\Public\'
+        TaskContent|contains:
+            - '<Command>*\Users\Public\\*</Command>'
+            - '<Command>*%PUBLIC%\\*</Command>'
+            - '<Arguments>*\Users\Public\\*</Arguments>'
+            - '<Arguments>*%PUBLIC%\\*</Arguments>'
     condition: selection
 fields:
     - EventID

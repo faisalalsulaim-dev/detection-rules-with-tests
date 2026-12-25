@@ -1,0 +1,80 @@
+[
+  {
+    "name": "key created for a named user",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "userName": "lab-build"
+      }
+    },
+    "expected": [
+      "aws_iam_access_key_created"
+    ]
+  },
+  {
+    "name": "key created without a user name",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {}
+    },
+    "expected": [
+      "aws_iam_access_key_created"
+    ]
+  },
+  {
+    "name": "denied key creation",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "userName": "lab-build"
+      },
+      "errorCode": "AccessDenied"
+    },
+    "expected": []
+  },
+  {
+    "name": "key deleted",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "DeleteAccessKey",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "userName": "lab-build"
+      }
+    },
+    "expected": []
+  },
+  {
+    "name": "key inventory",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "ListAccessKeys",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "userName": "lab-build"
+      }
+    },
+    "expected": []
+  }
+]

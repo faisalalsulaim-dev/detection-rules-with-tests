@@ -1,0 +1,30 @@
+title: Windows Audit Policy Success or Failure Auditing Removed
+id: 6a70a3c4-421d-4be8-b9a1-236a288bad91
+status: test
+description: Detects event 4719 when success or failure auditing is removed from a subcategory.
+date: 2026-12-25
+references:
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4719
+    - https://attack.mitre.org/techniques/T1685/001/
+tags:
+    - attack.defense_impairment
+    - attack.t1685.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4719
+        AuditPolicyChanges|contains:
+            - '%%8448' # Success removed
+            - '%%8450' # Failure removed
+    condition: selection
+fields:
+    - EventID
+    - Computer
+    - SubcategoryGuid
+    - AuditPolicyChanges
+    - SubjectUserName
+falsepositives:
+    - Approved audit policy changes through Group Policy
+level: high

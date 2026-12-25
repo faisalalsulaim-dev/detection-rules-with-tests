@@ -1,0 +1,34 @@
+title: Service Installed from a User-Writable Path
+id: 18fe0280-7b0c-4b02-8853-91ec6792ffc1
+status: test
+description: Detects event 4697 with a service binary under the Public profile or a Temp directory.
+date: 2026-12-25
+references:
+    - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4697
+    - https://attack.mitre.org/techniques/T1543/003/
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1543.003
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4697
+        ServiceFileName|contains:
+            - '\Users\Public\'
+            - '%PUBLIC%\'
+            - '\AppData\Local\Temp\'
+            - '\Windows\Temp\'
+    condition: selection
+fields:
+    - EventID
+    - Computer
+    - ServiceName
+    - ServiceFileName
+    - ServiceAccount
+    - SubjectUserName
+falsepositives:
+    - Installers that register a temporary service
+level: high

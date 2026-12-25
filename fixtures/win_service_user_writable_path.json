@@ -1,0 +1,112 @@
+[
+  {
+    "name": "service binary in Public",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4697,
+      "ServiceName": "LabInventory",
+      "ServiceFileName": "C:\\Users\\Public\\fixture-marker.exe",
+      "ServiceAccount": "LocalSystem"
+    },
+    "expected": [
+      "win_service_user_writable_path"
+    ]
+  },
+  {
+    "name": "quoted binary in a user Temp directory",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4697,
+      "ServiceName": "LabInventory",
+      "ServiceFileName": "\"C:\\Users\\lab\\AppData\\Local\\Temp\\fixture-marker.exe\" -k run",
+      "ServiceAccount": "LocalSystem"
+    },
+    "expected": [
+      "win_service_user_writable_path"
+    ]
+  },
+  {
+    "name": "binary in the Windows Temp directory",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4697,
+      "ServiceName": "LabInventory",
+      "ServiceFileName": "C:\\Windows\\Temp\\fixture-marker.exe",
+      "ServiceAccount": "LocalSystem"
+    },
+    "expected": [
+      "win_service_user_writable_path"
+    ]
+  },
+  {
+    "name": "PUBLIC environment variable",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4697,
+      "ServiceName": "LabInventory",
+      "ServiceFileName": "%PUBLIC%\\fixture-marker.exe",
+      "ServiceAccount": "LocalSystem"
+    },
+    "expected": [
+      "win_service_user_writable_path"
+    ]
+  },
+  {
+    "name": "service under System32",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4697,
+      "ServiceName": "LabInventory",
+      "ServiceFileName": "%windir%\\system32\\svchost.exe -k lab",
+      "ServiceAccount": "LocalSystem"
+    },
+    "expected": []
+  },
+  {
+    "name": "similar directory name outside Temp",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4697,
+      "ServiceName": "LabInventory",
+      "ServiceFileName": "C:\\Windows\\Templates\\Inventory.exe",
+      "ServiceAccount": "LocalSystem"
+    },
+    "expected": []
+  },
+  {
+    "name": "path on an unrelated event",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4688,
+      "ServiceName": "LabInventory",
+      "ServiceFileName": "C:\\Users\\Public\\fixture-marker.exe",
+      "ServiceAccount": "LocalSystem"
+    },
+    "expected": []
+  },
+  {
+    "name": "event without a service path",
+    "source": "windows/security",
+    "event": {
+      "Computer": "LAB-WS17",
+      "SubjectUserName": "lab-operator",
+      "EventID": 4697,
+      "ServiceName": "LabInventory"
+    },
+    "expected": []
+  }
+]

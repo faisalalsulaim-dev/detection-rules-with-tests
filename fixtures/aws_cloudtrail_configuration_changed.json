@@ -1,0 +1,83 @@
+[
+  {
+    "name": "successful UpdateTrail",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "UpdateTrail",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit",
+        "isMultiRegionTrail": false
+      }
+    },
+    "expected": [
+      "aws_cloudtrail_configuration_changed"
+    ]
+  },
+  {
+    "name": "successful PutEventSelectors",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "PutEventSelectors",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "trailName": "lab-audit"
+      }
+    },
+    "expected": [
+      "aws_cloudtrail_configuration_changed"
+    ]
+  },
+  {
+    "name": "denied UpdateTrail",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "UpdateTrail",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit"
+      },
+      "errorCode": "AccessDenied"
+    },
+    "expected": []
+  },
+  {
+    "name": "read-only selector lookup",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetEventSelectors",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "trailName": "lab-audit"
+      }
+    },
+    "expected": []
+  },
+  {
+    "name": "trail started",
+    "source": "aws/cloudtrail",
+    "event": {
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StartLogging",
+      "userIdentity": {
+        "type": "AssumedRole"
+      },
+      "requestParameters": {
+        "name": "lab-audit"
+      }
+    },
+    "expected": []
+  }
+]
